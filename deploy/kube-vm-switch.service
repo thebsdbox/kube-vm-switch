@@ -1,0 +1,26 @@
+[Unit]
+Description=Kube VM standalone TCX layer-2 switch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/kube-vm-switch.conf
+ExecStart=/usr/local/bin/kube-vm-switchd --uplink ${UPLINK} --manage-promisc
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+RuntimeDirectory=kube-vm-switch
+RuntimeDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+CapabilityBoundingSet=CAP_BPF CAP_NET_ADMIN CAP_PERFMON CAP_SYS_RESOURCE
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

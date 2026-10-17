@@ -1,0 +1,85 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Validate standalone switch",
+            "type": "shell",
+            "command": "git init . && go mod tidy && go test ./... && go vet ./... && make all",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$go"
+            ]
+        },
+        {
+            "label": "Unit tests (no network changes)",
+            "type": "shell",
+            "command": "go test ./...",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "test",
+            "problemMatcher": [
+                "$go"
+            ]
+        },
+        {
+            "label": "Race tests (no network changes)",
+            "type": "shell",
+            "command": "go test -race ./...",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$go"
+            ]
+        },
+        {
+            "label": "Isolated network integration (root required)",
+            "type": "shell",
+            "command": "make integration",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$go"
+            ]
+        },
+        {
+            "label": "Isolated network integration (sudo)",
+            "type": "shell",
+            "command": "make integration-sudo",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$go"
+            ]
+        },
+        {
+            "label": "Isolated integration (non-interactive sudo)",
+            "type": "shell",
+            "command": "make all && go test -exec 'sudo -n env KUBE_VM_SWITCH_NETNS_TEST=1' -v -count=1 ./integration",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$go"
+            ]
+        },
+        {
+            "label": "Inspect network test prerequisites",
+            "type": "shell",
+            "command": "ping --help && ping6 --help",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
